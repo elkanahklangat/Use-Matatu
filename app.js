@@ -64,6 +64,12 @@ function setupTripForm() {
     const routeMessage = document.getElementById("routeMessage");
     const seatMessage = document.getElementById("seatMessage");
     let matchingRoutes = [];
+    const presetRoute = routes.find(route => route.id === new URLSearchParams(window.location.search).get("route"));
+
+    if (presetRoute) {
+        originInput.value = presetRoute.origin;
+        destinationInput.value = presetRoute.destination;
+    }
 
     function refreshStages() {
         const selectedRoute = routes.find(route => route.id === routeSelect.value);
@@ -150,6 +156,10 @@ function setupTripForm() {
     stageSelect.addEventListener("change", refreshSeatGuidance);
     seatSelect.addEventListener("change", refreshSeatGuidance);
     refreshRoutes();
+    if (presetRoute) {
+        routeSelect.value = presetRoute.id;
+        refreshStages();
+    }
 
     form.addEventListener("submit", event => {
         event.preventDefault();
@@ -344,6 +354,13 @@ function renderRouteCard(route, selectedTrip) {
     info.append(createTextElement("p", "", "Operating hours: confirm with the operator; live hours are not connected."));
     info.append(createTextElement("p", "", "Operator contact: not available in this prototype."));
     article.append(info);
+
+    const planLink = document.createElement("a");
+    planLink.className = "find-button route-plan-link";
+    planLink.href = `commuter.html?route=${encodeURIComponent(route.id)}`;
+    planLink.append(document.createTextNode("Plan this route"));
+    planLink.append(createTextElement("span", "", "→"));
+    article.append(planLink);
     return article;
 }
 
@@ -378,7 +395,12 @@ function setupRouteResults() {
     results.replaceChildren();
     shownRoutes.forEach(item => results.append(renderRouteCard(item, trip)));
     if (shownRoutes.length === 0) {
-        results.append(createTextElement("p", "empty-results", "No matching route is available yet."));
+        const emptyMessage = createTextElement("p", "empty-results", "No matching route is available yet.");
+        const plannerLink = document.createElement("a");
+        plannerLink.href = "commuter.html";
+        plannerLink.textContent = "Choose another trip";
+        emptyMessage.append(" ", plannerLink);
+        results.append(emptyMessage);
     }
 }
 
