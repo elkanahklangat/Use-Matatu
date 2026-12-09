@@ -1,54 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
->
-
-<head>>
-    <title>
-        Use Matatu
-    </title>
-    <style>
-        h3 {
-            border-radius: 20px;
-            border-color: blue;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            font-size: 27px;
-            font-display: auto;
-            background: fixed;
-            padding-left: 40px;
-            text-decoration: darkgreen;
-            text-align: center;
-            color: darkgreen;
-        }
-
-        h2 {
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-            font-size: 17px;
-            text-align: center;
-            text-decoration: double;
-            text-decoration-color: darkgreen;
-            text-size-adjust: calc(20);
-            background-size: 30px;
-            color: darkgreen;
-
-        }
-
-        body {
-            background-color: rgba(213, 231, 234, 0.836);
-
-        }
-    </style>
-
-
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Use Matatu connects Nairobi commuters with the matatus that serve their routes.">
+    <title>Use Matatu | Nairobi, in motion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="routes.css">
 </head>
-
 <body>
-    <h3>
-        Use Matatu
-    </h3>
-    <h2><button>COMMUTER</button></h2>
-    <h2><button>REGISTER YOUR VEHICLE</button></h2>
+    <header class="topbar">
+        <a class="brand" href="usematatu1.html" aria-label="Use Matatu home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>USE MATATU</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link active" href="#mission">Our purpose</a>
+            <a class="nav-link" href="#solutions">Solutions</a>
+            <a class="nav-link" href="routes.html">Routes</a>
+        </nav>
+        <a class="icon-button" href="#choose" aria-label="Choose how to use Use Matatu">↓</a>
+    </header>
 
+    <main>
+        <section class="landing-hero">
+            <div class="landing-copy">
+                <p class="eyebrow">Nairobi, in motion</p>
+                <h1>Better journeys<br><em>begin together.</em></h1>
+                <p class="intro">Use Matatu brings commuters and matatu operators closer, making it easier to find the routes, stages and ride information you need.</p>
+                <a class="find-button landing-cta" href="#choose">Choose how to get started <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="landing-art" aria-hidden="true">
+                <div class="art-route"><span></span><span></span><span></span><span></span></div>
+                <div class="art-bus"><span class="bus-window"></span><span class="bus-window"></span><span class="bus-window"></span><span class="bus-wheel"></span><span class="bus-wheel"></span></div>
+                <p>One city.<br>Many connections.</p>
+            </div>
+        </section>
 
+        <section class="purpose-section" id="mission" aria-labelledby="purposeTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">What guides us</p>
+                    <h2 id="purposeTitle">A shared direction</h2>
+                </div>
+                <p class="purpose-intro">The principles behind the information and connections Use Matatu is built to provide.</p>
+            </div>
+            <div class="values-grid">
+                <article class="value-card">
+                    <span class="value-index">01</span>
+                    <h3>Mission</h3>
+                    <p>Deliver efficient commuting.</p>
+                </article>
+                <article class="value-card">
+                    <span class="value-index">02</span>
+                    <h3>Vision</h3>
+                    <p>Autonomous cities.</p>
+                </article>
+                <article class="value-card motto-card">
+                    <span class="value-index">03</span>
+                    <h3>Motto</h3>
+                    <p>Direct Proportional effort.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="solutions-section" id="solutions" aria-labelledby="solutionsTitle">
+            <div>
+                <p class="eyebrow">The problem we are solving</p>
+                <h2 id="solutionsTitle">Commuters and matatus are choppy, unconnected.</h2>
+            </div>
+            <p>We are building a clear connection between the people travelling across Nairobi and the matatus serving their routes. Start with route discovery, boarding stages and useful ride details in one place.</p>
+        </section>
+
+        <section class="choose-section" id="choose" aria-labelledby="chooseTitle">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Get started</p>
+                    <h2 id="chooseTitle">How will you use Use Matatu?</h2>
+                </div>
+                <p class="purpose-intro">Choose the path that fits you. Operator registration is not open yet.</p>
+            </div>
+            <div class="role-grid">
+                <a class="role-card commuter-role" href="commuter.html">
+                    <span class="role-icon" aria-hidden="true">↗</span>
+                    <span class="role-label">For commuters</span>
+                    <h3>Plan a matatu trip</h3>
+                    <p>Explore supported Nairobi routes, choose a boarding stage and view available ride information.</p>
+                    <span class="role-link">Continue as a commuter <span aria-hidden="true">→</span></span>
+                </a>
+                <button class="role-card operator-role" type="button" title="Coming soon, use commuter for now." aria-describedby="operatorNote">
+                    <span class="role-icon" aria-hidden="true">＋</span>
+                    <span class="role-label">For matatu operators</span>
+                    <h3>Register a vehicle</h3>
+                    <p id="operatorNote">Coming soon, use commuter for now.</p>
+                    <span class="role-link">Vehicle registration <span aria-hidden="true">→</span></span>
+                </button>
+            </div>
+            <p class="prototype-note">This early prototype uses sample route information. Live vehicle availability and operator registration are not connected yet.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand" href="usematatu1.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>USE MATATU</span></a>
+        <p>Direct Proportional effort.</p>
+    </footer>
 </body>
-
 </html>

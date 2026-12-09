@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore sample Nairobi matatu routes with Use Matatu.">
+    <title>Matching matatus | Use Matatu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="routes.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="usematatu1.html" aria-label="Use Matatu home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>USE MATATU</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link" href="commuter.html">Plan a trip</a>
+            <a class="nav-link active" href="routes.html">Routes</a>
+        </nav>
+        <a class="icon-button" href="commuter.html" aria-label="Back to trip planner">←</a>
+    </header>
+
+    <main class="routes-page">
+        <a class="back-link" href="commuter.html">← Back to trip planner</a>
+        <p class="eyebrow">Nairobi, Kenya · sample route information</p>
+        <h1 id="resultsTitle">Explore routes</h1>
+        <p class="results-summary" id="resultsSummary" aria-live="polite">Browse the routes currently included in this prototype.</p>
+        <div class="route-grid results-grid" id="routeResults" aria-live="polite"></div>
+        <p class="prototype-note results-note">These are sample listings for the prototype. Vehicle availability, operating hours and operator contact details have not been connected; confirm current information with the matatu operator before travelling.</p>
+    </main>
+</body>
+</html>

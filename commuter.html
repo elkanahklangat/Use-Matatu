@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Choose a Nairobi matatu route, boarding stage and seat guidance with Use Matatu.">
+    <title>Plan a trip | Use Matatu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="routes.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="usematatu1.html" aria-label="Use Matatu home">
+            <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>USE MATATU</span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a class="nav-link active" href="commuter.html">Plan a trip</a>
+            <a class="nav-link" href="routes.html">Routes</a>
+        </nav>
+        <a class="icon-button" href="usematatu1.html" aria-label="Back to Use Matatu home">⌂</a>
+    </header>
+
+    <main>
+        <section class="commuter-hero">
+            <div class="commuter-heading">
+                <a class="back-link" href="usematatu1.html">← Back to Use Matatu</a>
+                <p class="eyebrow">Commuter trip planner · Nairobi</p>
+                <h1>Find your way<br><em>across the city.</em></h1>
+                <p class="intro">Choose where you are, where you're going and the stage that works for you. We'll show the routes in this prototype that match.</p>
+                <button class="text-button" id="startTour" type="button">Take the quick tour <span aria-hidden="true">→</span></button>
+            </div>
+
+            <form class="trip-card commuter-form" id="routeForm" data-tour="planner" novalidate>
+                <div class="form-heading">
+                    <p class="eyebrow">Your journey</p>
+                    <h2>Where are you headed?</h2>
+                </div>
+                <div class="trip-fields">
+                    <div class="field-group">
+                        <label for="origin">Your current place</label>
+                        <div class="field-row">
+                            <span class="location-dot origin" aria-hidden="true"></span>
+                            <input id="origin" name="origin" list="nairobiPlaces" value="Kasarani" placeholder="Type or choose a place" autocomplete="off" required>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="destination">Destination</label>
+                        <div class="field-row">
+                            <span class="location-dot destination" aria-hidden="true"></span>
+                            <input id="destination" name="destination" list="nairobiPlaces" value="CBD" placeholder="Type or choose a place" autocomplete="off" required>
+                        </div>
+                    </div>
+                </div>
+                <datalist id="nairobiPlaces">
+                    <option value="CBD"></option>
+                    <option value="Kasarani"></option>
+                    <option value="Rongai"></option>
+                    <option value="Westlands"></option>
+                    <option value="Mwiki"></option>
+                    <option value="Githurai"></option>
+                    <option value="Roysambu"></option>
+                    <option value="Karen"></option>
+                    <option value="Lang'ata"></option>
+                    <option value="Ngong"></option>
+                    <option value="Kibera"></option>
+                    <option value="Embakasi"></option>
+                    <option value="Umoja"></option>
+                    <option value="Kayole"></option>
+                    <option value="Donholm"></option>
+                    <option value="Buruburu"></option>
+                    <option value="South B"></option>
+                    <option value="South C"></option>
+                    <option value="Kilimani"></option>
+                    <option value="Lavington"></option>
+                    <option value="Ruiru"></option>
+                    <option value="Thika"></option>
+                </datalist>
+                <div class="field-group">
+                    <label for="routeChoice">Available route</label>
+                    <select id="routeChoice" name="route" required>
+                        <option value="">Choose your places first</option>
+                    </select>
+                    <p class="field-help" id="routeMessage" aria-live="polite">Type or choose your current place and destination.</p>
+                </div>
+                <div class="trip-fields lower-fields">
+                    <div class="field-group">
+                        <label for="boardingStage">Your boarding stage</label>
+                        <select id="boardingStage" name="stage" required>
+                            <option value="">Choose a route first</option>
+                        </select>
+                        <p class="field-help">Select the stage where you will board.</p>
+                    </div>
+                    <div class="field-group">
+                        <label for="seatPreference">Seat position</label>
+                        <select id="seatPreference" name="seat">
+                            <option value="recommended">Recommend for my trip</option>
+                            <option value="front">Front · shorter trip</option>
+                            <option value="middle">Middle</option>
+                            <option value="rear">Rear · longer trip</option>
+                        </select>
+                        <p class="field-help" id="seatMessage" aria-live="polite">Choose a route and stage for guidance.</p>
+                    </div>
+                </div>
+                <button class="find-button" type="submit">Show matching matatus <span aria-hidden="true">→</span></button>
+                <p class="prototype-note form-note">Routes, fares and times shown here are sample information, not live service data.</p>
+            </form>
+        </section>
+
+        <section class="connection-section" id="problem" data-tour="problem">
+            <div class="connection-symbol" aria-hidden="true"><span>•</span><i></i><span>•</span></div>
+            <div>
+                <p class="eyebrow">The problem we want to solve</p>
+                <h2>Commuters and matatus are choppy, unconnected.</h2>
+                <p>Use Matatu aims to be the connection: helping passengers discover routes and helping operators be easier to find.</p>
+            </div>
+        </section>
+
+        <section class="feedback-section" id="feedback" data-tour="feedback" aria-labelledby="feedbackTitle">
+            <div class="feedback-copy">
+                <p class="eyebrow">Feedback tower</p>
+                <h2 id="feedbackTitle">Imagination fills an empty jug.</h2>
+                <p>Have an idea, question or something we could improve? All feedback is valued by the Use Matatu team.</p>
+            </div>
+            <form class="feedback-form" id="feedbackForm">
+                <label for="feedbackMessage">What would you like to share?</label>
+                <textarea id="feedbackMessage" name="message" rows="4" placeholder="Tell us what you think…" required></textarea>
+                <button class="find-button" type="submit">Save my feedback <span aria-hidden="true">→</span></button>
+                <p class="field-help" id="feedbackStatus" aria-live="polite">Prototype note: feedback is saved only in this browser; it is not sent to the team.</p>
+            </form>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="tour" id="tour" hidden>
+        <section class="tour-card" role="dialog" aria-modal="false" aria-labelledby="tourTitle" aria-describedby="tourDescription">
+            <div class="tour-topline"><span>QUICK TOUR</span><span id="tourCount"></span></div>
+            <p class="eyebrow" id="tourEyebrow"></p>
+            <h2 id="tourTitle"></h2>
+            <p id="tourDescription"></p>
+            <div class="tour-actions">
+                <button class="text-button" id="dismissTour" type="button">Thanks, I’m ready</button>
+                <button class="find-button" id="nextTour" type="button">Continue <span aria-hidden="true">→</span></button>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
